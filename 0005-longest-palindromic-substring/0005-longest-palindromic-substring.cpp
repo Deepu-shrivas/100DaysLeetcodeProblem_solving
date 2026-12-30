@@ -19,13 +19,13 @@ public:
         int start = 0;
         int maxLen = 0;
 
-        for (int i = 0; i < s.size(); i++) {
+        for (int index = 0; index < s.size(); index++) {
 
             // Odd length palindrome
-            int len1 = expand(s, i, i);
+            int len1 = expand(s, index, index);
 
             // Even length palindrome
-            int len2 = expand(s, i, i + 1);
+            int len2 = expand(s, index, index + 1);
 
             int len = max(len1, len2);
 
@@ -33,7 +33,7 @@ public:
 
                 maxLen = len;
 
-                start = i - (len - 1) / 2;
+                start = index - (len - 1) / 2;
             }
         }
 
